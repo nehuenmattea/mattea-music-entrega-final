@@ -80,6 +80,14 @@ function escapar(texto) {
       ],
   );
 }
+function normalizarTexto(texto) {
+  return String(texto)
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLocaleLowerCase("es")
+    .replace(/[^a-z0-9]+/g, " ")
+    .trim();
+}
 function cantidadEnCarrito(id) {
   return carrito.find((item) => item.id === id)?.cantidad || 0;
 }
@@ -100,18 +108,20 @@ async function cargarProductos() {
         const respuesta = await fetch(url, { signal: controlador.signal });
         if (!respuesta.ok) throw new Error("No se pudo consultar el catálogo");
         const datos = await respuesta.json();
-        const termino = base.titulo.toLocaleLowerCase("es");
-        const coincidencia =
-          (datos.results || []).find((item) =>
-            (item.collectionName || "")
-              .toLocaleLowerCase("es")
-              .includes(termino.split(" ")[0]),
-          ) || datos.results?.[0];
+        const tituloBuscado = normalizarTexto(base.titulo);
+        const artistaBuscado = normalizarTexto(base.artista);
+        const coincidencia = (datos.results || []).find((item) => {
+          const tituloApi = normalizarTexto(item.collectionName || "");
+          const artistaApi = normalizarTexto(item.artistName || "");
+          return (
+            tituloApi.includes(tituloBuscado) &&
+            artistaApi.includes(artistaBuscado)
+          );
+        });
         if (!coincidencia) throw new Error("No se encontró el disco");
         return {
           ...base,
           artistaApi: coincidencia.artistName,
-          imagenApi: coincidencia.artworkUrl600 || coincidencia.artworkUrl100,
           anioApi: coincidencia.releaseDate?.slice(0, 4),
         };
       } finally {
@@ -145,8 +155,7 @@ function dibujarProductos(lista) {
   }
   lista.innerHTML = visibles
     .map((producto) => {
-      const portada =
-        producto.imagenApi || `${rutaRaiz()}images/${producto.imagen}`;
+      const portada = `${rutaRaiz()}images/${producto.imagen}`;
       const cantidad = cantidadEnCarrito(producto.id);
       const accion = cantidad
         ? `<div class="quantity-control product-quantity" aria-label="Cantidad de ${escapar(producto.titulo)} en el carrito"><button type="button" data-quantity="${escapar(producto.id)}" data-change="-1" aria-label="Quitar una unidad de ${escapar(producto.titulo)}">−</button><output aria-live="polite">${cantidad}</output><button type="button" data-quantity="${escapar(producto.id)}" data-change="1" aria-label="Agregar una unidad de ${escapar(producto.titulo)}">+</button></div>`
@@ -232,7 +241,7 @@ function dibujarCarrito() {
     contenedor.innerHTML = carrito
       .map(
         (item) =>
-          `<article class="cart-row"><img src="${escapar(item.imagenApi || `../images/${item.imagen}`)}" alt="Portada de ${escapar(item.titulo)}" onerror="this.onerror=null;this.src='../images/${escapar(item.imagen)}'"><div><h3>${escapar(item.titulo)}</h3><p>${escapar(item.artistaApi || item.artista)}</p><div class="quantity-control" aria-label="Cantidad de ${escapar(item.titulo)}"><button type="button" data-quantity="${escapar(item.id)}" data-change="-1" aria-label="Restar una unidad">−</button><span>${item.cantidad}</span><button type="button" data-quantity="${escapar(item.id)}" data-change="1" aria-label="Sumar una unidad">+</button></div></div><div class="row-price">${moneda.format(item.precio * item.cantidad)}<button class="remove-button" type="button" data-remove="${escapar(item.id)}">Quitar</button></div></article>`,
+          `<article class="cart-row"><img src="../images/${escapar(item.imagen)}" alt="Portada de ${escapar(item.titulo)}"><div><h3>${escapar(item.titulo)}</h3><p>${escapar(item.artistaApi || item.artista)}</p><div class="quantity-control" aria-label="Cantidad de ${escapar(item.titulo)}"><button type="button" data-quantity="${escapar(item.id)}" data-change="-1" aria-label="Restar una unidad">−</button><span>${item.cantidad}</span><button type="button" data-quantity="${escapar(item.id)}" data-change="1" aria-label="Sumar una unidad">+</button></div></div><div class="row-price">${moneda.format(item.precio * item.cantidad)}<button class="remove-button" type="button" data-remove="${escapar(item.id)}">Quitar</button></div></article>`,
       )
       .join("");
   }
