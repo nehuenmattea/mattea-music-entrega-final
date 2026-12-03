@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Contactate con Mattea Music para consultar por discos, envíos y compras."
+    />
+    <meta name="author" content="Mattea Music" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Consultas y encargos | Mattea Music" />
+    <meta
+      property="og:description"
+      content="Consultas, recomendaciones y encargos de discos de rock nacional."
+    />
+    <title>Contacto | Mattea Music</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&amp;family=Roboto:wght@400;500;700&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../css/styles.css" />
+    <script src="../js/script.js?v=5" defer></script>
+  </head>
+  <body data-page="contacto" data-depth="pages">
+    <a class="skip-link" href="#contenido"> Saltar al contenido </a>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a
+          class="brand"
+          href="../index.html"
+          aria-label="Mattea Music, volver al inicio"
+        >
+          Mattea
+          <span> Music </span>
+        </a>
+        <nav aria-label="Navegación principal">
+          <ul class="nav-list">
+            <li>
+              <a href="../index.html"> Inicio </a>
+            </li>
+            <li>
+              <a href="productos.html"> Discos </a>
+            </li>
+            <li>
+              <a href="resenas.html"> Reseñas </a>
+            </li>
+            <li>
+              <a aria-current="page" href="contacto.html"> Contacto </a>
+            </li>
+            <li>
+              <a class="cart-link" href="carrito.html">
+                Carrito
+                <span class="cart-count" aria-live="polite"> 0 </span>
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+    <main id="contenido" class="page-main container">
+      <header class="page-intro">
+        <p class="eyebrow">Estamos del otro lado</p>
+        <h1>Consultas y encargos.</h1>
+        <p>¿Buscás un disco o querés recomendarnos alguno? Escribinos.</p>
+      </header>
+      <section class="contact-layout">
+        <div class="contact-aside">
+          <p class="eyebrow">Mattea Music · Zona oeste</p>
+          <h2>Conseguimos discos por encargo.</h2>
+          <p>Completá el formulario y te respondemos vía mail a la brevedad.</p>
+        </div>
+        <form
+          class="contact-form"
+          action="https://formspree.io/f/mljgbaaj"
+          method="POST"
+        >
+          <input
+            type="hidden"
+            name="_subject"
+            value="Consulta desde Mattea Music"
+          />
+          <label for="nombre"> Nombre </label>
+          <input
+            id="nombre"
+            name="nombre"
+            type="text"
+            autocomplete="name"
+            required
+            minlength="2"
+            aria-describedby="nombre-error"
+            placeholder="Tu nombre"
+          />
+          <p class="field-error" id="nombre-error" hidden></p>
+          <label for="email"> Correo electrónico </label>
+          <input
+            id="email"
+            name="email"
+            type="email"
+            autocomplete="email"
+            required
+            aria-describedby="email-error"
+            placeholder="nombre@correo.com"
+          />
+          <p class="field-error" id="email-error" hidden></p>
+          <label for="mensaje"> Mensaje </label>
+          <textarea
+            id="mensaje"
+            name="mensaje"
+            rows="5"
+            required
+            minlength="10"
+            aria-describedby="mensaje-error"
+            placeholder="Contanos qué estás buscando..."
+          ></textarea>
+          <p class="field-error" id="mensaje-error" hidden></p>
+          <button class="button button-dark" type="submit">
+            Enviar mensaje ↗
+          </button>
+          <p class="form-note">
+            Tus datos se usan únicamente para responder esta consulta.
+          </p>
+          <p
+            class="form-status"
+            data-form-status
+            role="status"
+            aria-live="polite"
+          ></p>
+        </form>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <a
+          class="brand footer-brand"
+          href="../index.html"
+          aria-label="Mattea Music, volver al inicio"
+        >
+          Mattea
+          <span> Music </span>
+        </a>
+        <p>© 2026 Mattea Music</p>
+      </div>
+    </footer>
+  </body>
+</html>
